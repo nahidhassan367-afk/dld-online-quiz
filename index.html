@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Logic Design (DLD) Online Quiz — University of Brahmanbaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="uni-brand">
+        <div class="uni-badge">UoB</div>
+        <div>
+          <h1 id="uniName">University of Brahmanbaria, Bangladesh</h1>
+          <p id="deptName">Department of Electrical and Electronic Engineering (EEE)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="adminToggleBtn" class="btn-outline-light" type="button">Teacher Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Loading Banner -->
+    <section id="loadingView" class="card center-text">
+      <div class="spinner"></div>
+      <p>Loading quiz configuration and questions...</p>
+    </section>
+
+    <!-- 1. Registration View -->
+    <section id="registerView" class="card hidden">
+      <div class="quiz-banner">
+        <h2 id="courseTitle">Digital Logic Design (DLD)</h2>
+        <p id="quizSubtitle">30-Mark Online MCQ Assessment</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-pill"><strong>30</strong> Questions</div>
+        <div class="info-pill"><strong>30</strong> Total Marks</div>
+        <div class="info-pill"><strong>50s</strong> Per Question</div>
+        <div class="info-pill"><strong>25 min</strong> Max Duration</div>
+      </div>
+
+      <div class="rules-box">
+        <h3>Important Instructions</h3>
+        <ul>
+          <li>Each question carries <strong>1 mark</strong> and has a <strong>50-second</strong> timer.</li>
+          <li>Once you click <strong>Submit Answer</strong> or <strong>Skip Question</strong>, the question is locked. You cannot return to previous questions.</li>
+          <li>If the timer expires, the question is automatically marked as unanswered and the next question appears.</li>
+          <li>Do not refresh or close this tab until your final result confirmation is displayed.</li>
+        </ul>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <div class="form-group">
+          <label for="studentName">Full Name <span class="req">*</span></label>
+          <input type="text" id="studentName" placeholder="e.g., Tanvir Ahmed" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentRoll">Student Roll Number <span class="req">*</span></label>
+            <input type="text" id="studentRoll" placeholder="e.g., 2023-1-80-012" required />
+          </div>
+          <div class="form-group">
+            <label for="studentBatch">Batch Number <span class="req">*</span></label>
+            <input type="text" id="studentBatch" placeholder="e.g., Batch 12" required />
+          </div>
+        </div>
+        <p id="regError" class="error-text hidden"></p>
+        <button id="startQuizBtn" type="submit" class="btn-primary btn-block">Start Quiz</button>
+      </form>
+    </section>
+
+    <!-- 2. Quiz View -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-topbar">
+        <div class="student-badge">
+          <span id="displayStudentName">Student Name</span>
+          <small id="displayStudentRoll">Roll: —</small>
+        </div>
+        <div class="progress-badge" id="questionCounter">Question 1 of 30</div>
+        <div class="timer-badge" id="timerBox">
+          <span id="timerValue">50</span>s
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="question-area">
+        <h2 id="questionText" class="question-text">Question text goes here</h2>
+        <div id="optionsContainer" class="options-grid">
+          <!-- Options A-D injected by app.js -->
+        </div>
+        <p id="quizError" class="error-text hidden"></p>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="skipBtn" type="button" class="btn-secondary">Skip Question</button>
+        <button id="submitAnswerBtn" type="button" class="btn-primary">Submit Answer</button>
+      </div>
+    </section>
+
+    <!-- 3. Submitting State -->
+    <section id="submittingView" class="card center-text hidden">
+      <div class="spinner"></div>
+      <h3>Submitting your quiz...</h3>
+      <p>Please wait while your answers are securely validated and saved.</p>
+    </section>
+
+    <!-- 4. Result View -->
+    <section id="resultView" class="card hidden">
+      <div class="result-header">
+        <div class="check-icon">&#10003;</div>
+        <h2>Your quiz has been successfully submitted.</h2>
+        <p>Thank you for participating.</p>
+      </div>
+
+      <div class="result-table-wrap">
+        <table class="result-table">
+          <tbody id="resultTableBody">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note-muted">Correct answers are hidden to maintain assessment integrity.</p>
+    </section>
+
+    <!-- 5. Teacher / Admin View -->
+    <section id="adminView" class="card hidden">
+      <div class="admin-head">
+        <h2>Teacher / Admin Portal</h2>
+        <button id="closeAdminBtn" class="btn-secondary" type="button">Back to Quiz</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <div class="form-group">
+          <label for="adminPin">Enter Admin PIN</label>
+          <input type="password" id="adminPin" placeholder="Enter PIN configured in Google Sheets" />
+        </div>
+        <p id="adminError" class="error-text hidden"></p>
+        <button id="adminLoginBtn" class="btn-primary" type="button">Access Results</button>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="admin-toolbar">
+          <a id="openSheetLink" href="#" target="_blank" rel="noopener" class="btn-primary">Open Google Sheet</a>
+          <button id="exportCsvBtn" type="button" class="btn-secondary">Download CSV</button>
+        </div>
+
+        <h3>Batch-Wise Performance</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Batch</th>
+                <th>Students</th>
+                <th>Average Score</th>
+                <th>Highest</th>
+                <th>Lowest</th>
+              </tr>
+            </thead>
+            <tbody id="batchSummaryBody"></tbody>
+          </table>
+        </div>
+
+        <h3>All Submissions</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date &amp; Time</th>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Batch</th>
+                <th>Correct</th>
+                <th>Incorrect</th>
+                <th>Skipped</th>
+                <th>Marks</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody id="adminResultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; University of Brahmanbaria &bull; Dept. of EEE &bull; Digital Logic Design Online Assessment</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
